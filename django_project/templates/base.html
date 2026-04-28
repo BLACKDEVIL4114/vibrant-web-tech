@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}Vibrant Technology - Top IT Training Institute in Ahmedabad{% endblock %}</title>
+    <meta name="description" content="{% block description %}Join the most trusted software training institute in Ahmedabad. Get hands-on training, expert guidance & placement support at Vibrant Technology.{% endblock %}">
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "primary": "#ea580c",
+                        "primary-container": "#fff7ed",
+                        "secondary": "#126d32",
+                        "surface": "#fff7ed",
+                        "on-surface": "#431407",
+                        "on-surface-variant": "#7c2d12",
+                        "surface-container-low": "#ffedd5",
+                        "surface-container-lowest": "#fffaf0",
+                        "on-primary": "#ffffff",
+                },
+                "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                }
+              },
+            },
+          }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-panel { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+        }
+        .reveal-on-scroll.visible {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        /* Swiper Horizontal Force */
+        .swiper-wrapper {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            transition-timing-function: linear !important;
+        }
+        .swiper-slide { height: auto !important; }
+        .glow-hover:hover {
+            box-shadow: 0 20px 40px -15px rgba(234, 88, 12, 0.25);
+            border-color: rgba(234, 88, 12, 0.3) !important;
+        }
+        
+        /* Modern Nav Style */
+        #main-nav.scrolled {
+            top: 1rem !important;
+            width: 95% !important;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-surface text-on-surface antialiased {% block body_class %}{% endblock %}">
+    {% block preloader %}{% endblock %}
+
+    {% include 'include/header.html' %}
+
+    <main class="pt-20">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'include/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // For reveal-on-scroll class used in modern designs
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll, section').forEach(el => {
+            if (!el.classList.contains('reveal-on-scroll')) {
+                el.classList.add('reveal-on-scroll');
+            }
+            observer.observe(el);
+        });
+
+        // Sticky Nav Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-nav');
+            if (header) {
+                if (window.scrollY > 20) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

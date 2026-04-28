@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Our Placements | Success Stories - Vibrant Technology{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="pt-40 pb-24 relative overflow-hidden hero-gradient reveal-on-scroll">
+        <div class="container mx-auto px-6 max-w-7xl text-center">
+            <div class="inline-flex items-center space-x-2 bg-primary/10 border border-primary/20 px-4 py-2 rounded-full mb-8">
+                <span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                <span class="text-primary text-xs font-bold uppercase tracking-widest leading-none">Placement Records</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold font-headline leading-tight text-on-surface mb-8">
+                Our Students, <br><span class="text-primary italic">Our Pride.</span>
+            </h1>
+            <p class="text-lg text-on-surface-variant leading-relaxed max-w-2xl mx-auto mb-12">
+                Join the ranks of our successful alumni working at top tech companies. Our placement assistance program ensures you're industry-ready from day one.
+            </p>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+                <div class="p-8 bg-white/50 backdrop-blur-sm rounded-3xl border border-white/40 shadow-sm">
+                    <div class="text-4xl font-black text-primary mb-2 italic">100%</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-on-surface-variant/60">Assistance</div>
+                </div>
+                <div class="p-8 bg-white/50 backdrop-blur-sm rounded-3xl border border-white/40 shadow-sm">
+                    <div class="text-4xl font-black text-primary mb-2 italic">500+</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-on-surface-variant/60">Hiring Partners</div>
+                </div>
+                <div class="p-8 bg-white/50 backdrop-blur-sm rounded-3xl border border-white/40 shadow-sm">
+                    <div class="text-4xl font-black text-primary mb-2 italic">12 LPA</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-on-surface-variant/60">Highest Package</div>
+                </div>
+                <div class="p-8 bg-white/50 backdrop-blur-sm rounded-3xl border border-white/40 shadow-sm">
+                    <div class="text-4xl font-black text-primary mb-2 italic">4.5 LPA</div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-on-surface-variant/60">Avg Package</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative bg -->
+        <div class="absolute top-1/2 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-orange-200/20 rounded-full blur-3xl -z-10"></div>
+    </section>
+
+    <!-- Success Wall -->
+    <section class="py-24 bg-white/30 reveal-on-scroll">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+                <div class="space-y-4 max-w-2xl">
+                    <h2 class="text-4xl font-bold font-headline">The Success Wall</h2>
+                    <p class="text-on-surface-variant">Real people. Real careers. Real success. Explore some of our recently placed students who have transformed their lives through tech education.</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Placement Card 1 -->
+                <div class="group relative overflow-hidden rounded-4xl border border-white/50 shadow-lg hover:shadow-2xl transition-all duration-500 bg-white">
+                    <img src="{% static "images/students/vb-1.webp" %}" alt="Placed Student" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-white font-bold text-xl mb-1 italic">Successfully Placed!</span>
+                        <p class="text-white/80 text-sm">Join Vibrant Tech to be the next one.</p>
+                    </div>
+                </div>
+                <!-- Placement Card 2 -->
+                <div class="group relative overflow-hidden rounded-4xl border border-white/50 shadow-lg hover:shadow-2xl transition-all duration-500 bg-white">
+                    <img src="{% static "images/students/vb-2.webp" %}" alt="Placed Student" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-white font-bold text-xl mb-1 italic">Industry Ready!</span>
+                        <p class="text-white/80 text-sm">Our alumni work at top MNCs.</p>
+                    </div>
+                </div>
+                <!-- Placement Card 3 -->
+                <div class="group relative overflow-hidden rounded-4xl border border-white/50 shadow-lg hover:shadow-2xl transition-all duration-500 bg-white">
+                    <img src="{% static "images/students/vb-3.webp" %}" alt="Placed Student" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-white font-bold text-xl mb-1 italic">Career Transformation!</span>
+                        <p class="text-white/80 text-sm">From student to professional.</p>
+                    </div>
+                </div>
+                <!-- Placement Card 4 -->
+                <div class="group relative overflow-hidden rounded-4xl border border-white/50 shadow-lg hover:shadow-2xl transition-all duration-500 bg-white">
+                    <img src="{% static "images/students/vb-4.webp" %}" alt="Placed Student" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-white font-bold text-xl mb-1 italic">Global Opportunities!</span>
+                        <p class="text-white/80 text-sm">Reach new heights in your career.</p>
+                    </div>
+                </div>
+                <!-- Placement Card 5 -->
+                <div class="group relative overflow-hidden rounded-4xl border border-white/50 shadow-lg hover:shadow-2xl transition-all duration-500 bg-white">
+                    <img src="{% static "images/students/vb-5.webp" %}" alt="Placed Student" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                        <span class="text-white font-bold text-xl mb-1 italic">Skill-Driven Success!</span>
+                        <p class="text-white/80 text-sm">Hands-on training makes the difference.</p>
+                    </div>
+                </div>
+                
+                <!-- CTA Card -->
+                <div class="flex flex-col items-center justify-center p-12 rounded-4xl border-2 border-dashed border-primary/20 bg-primary/5 space-y-6 text-center group">
+                    <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center text-white text-3xl shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold font-headline">Be the next one!</h3>
+                    <p class="text-sm text-on-surface-variant">Start your learning journey today and see yourself on this wall tomorrow.</p>
+                    <a href="{% url 'contact' %}" class="bg-primary text-white px-8 py-3 rounded-full font-bold shadow-md hover:shadow-xl transition-all">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

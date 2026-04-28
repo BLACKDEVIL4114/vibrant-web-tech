@@ -1,0 +1,30 @@
+Options +FollowSymLinks -MultiViews
+
+RewriteEngine On
+RewriteBase /vibrant-tech
+#company page
+RewriteRule ^location/(.*)  location.php?$1 [NC,L]
+RewriteRule ^blog-detail/(.*)  blog-detail.php?$1 [NC,L]
+RewriteRule ^blog-cagetory/(.*)  blog-cagetory.php?$1 [NC,L]
+RewriteRule ^product/(.*)  product.php?$1 [NC,L]
+RewriteRule ^packages-type/(.*)  packages-type.php?$1 [NC,L]
+RewriteRule ^category-type/(.*)  category-type.php?$1 [NC,L]
+RewriteRule ^hotel-detail/(.*)  hotel-detail.php?$1 [NC,L]
+RewriteRule ^events-details/(.*)  events-details.php?$1 [NC,L]
+
+# Permanant Redirect 301 Category and Subcategory Page
+
+RewriteRule ^/?category/([^/]+) /$1 [R=301,NC,L]
+
+RewriteCond %{REQUEST_FILENAME}.php  -f [NC]
+
+RewriteRule ^ %{REQUEST_URI}.php   [L]
+
+#any file with one /category -- redirect to category page
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^./]+)$  category.php?$1 [L,NC]
+
+
+
+

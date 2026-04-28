@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="pt-40 pb-24">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-16 items-start">
+            <!-- Left: Course Info -->
+            <div class="flex-1 space-y-10">
+                <div class="space-y-6">
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-black uppercase tracking-widest border border-primary/20">
+                        {{ product.category.name }}
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tight text-on-surface leading-tight">
+                        {{ product.name }} <span class="text-primary italic">Certification.</span>
+                    </h1>
+                    <p class="text-on-surface-variant text-xl leading-relaxed max-w-2xl">
+                        {% if product.description %}
+                            {{ product.description }}
+                        {% else %}
+                            Master the art of {{ product.name }} with our comprehensive, industry-aligned training program. From fundamentals to advanced implementation, we cover it all with hands-on projects and expert mentorship.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-surface-container-low p-6 rounded-[2rem] border border-white/50">
+                        <div class="text-primary font-black text-3xl mb-1">4.9/5</div>
+                        <div class="text-on-surface-variant text-xs font-bold uppercase tracking-widest opacity-60">Avg Rating</div>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-[2rem] border border-white/50">
+                        <div class="text-primary font-black text-3xl mb-1">6+</div>
+                        <div class="text-on-surface-variant text-xs font-bold uppercase tracking-widest opacity-60">Months</div>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-[2rem] border border-white/50">
+                        <div class="text-primary font-black text-3xl mb-1">100%</div>
+                        <div class="text-on-surface-variant text-xs font-bold uppercase tracking-widest opacity-60">Job Assist</div>
+                    </div>
+                    <div class="bg-surface-container-low p-6 rounded-[2rem] border border-white/50">
+                        <div class="text-primary font-black text-3xl mb-1">Live</div>
+                        <div class="text-on-surface-variant text-xs font-bold uppercase tracking-widest opacity-60">Projects</div>
+                    </div>
+                </div>
+
+                <!-- CTA & Price -->
+                <div class="pt-6 flex flex-col md:flex-row items-start md:items-center gap-8">
+                    <div class="space-y-1">
+                        <div class="text-on-surface-variant text-xs font-black uppercase tracking-widest opacity-60">Course Fee</div>
+                        <div class="text-4xl font-black text-on-surface">₹{{ product.price|floatformat:0 }}</div>
+                    </div>
+                    <a href="{% url 'contact' %}" class="inline-flex items-center space-x-4 bg-primary text-white px-10 py-5 rounded-2xl font-bold text-xl hover:scale-105 transition-all shadow-[0_20px_40px_-10px_rgba(234,88,12,0.4)]">
+                        <span>Enroll Now</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Image Card -->
+            <div class="w-full lg:w-[450px] sticky top-32">
+                <div class="relative rounded-[3rem] overflow-hidden group shadow-2xl border-4 border-white">
+                    {% if product.sub_image %}
+                        <img src="{% static 'images/'|add:product.sub_image %}" alt="{{ product.name }}" class="w-full aspect-[4/5] object-cover">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" alt="{{ product.name }}" class="w-full aspect-[4/5] object-cover">
+                    {% endif %}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-10">
+                        <div class="text-white/60 text-xs font-black uppercase tracking-widest mb-2">Next Batch Starting Soon</div>
+                        <h4 class="text-white text-2xl font-bold">Reserve Your Seat Today</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Curriculum Preview -->
+        <div class="mt-32 pt-20 border-t border-slate-100">
+            <h2 class="text-4xl font-headline font-extrabold text-on-surface mb-16">What you will <span class="text-primary">learn.</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary font-black text-xl">01</div>
+                    <h4 class="text-xl font-bold text-on-surface">Foundation & Core Concepts</h4>
+                    <p class="text-on-surface-variant/70 text-sm leading-relaxed">Deep dive into the basic syntax, architectural patterns, and the "why" behind the technology.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary font-black text-xl">02</div>
+                    <h4 class="text-xl font-bold text-on-surface">Advanced Implementation</h4>
+                    <p class="text-on-surface-variant/70 text-sm leading-relaxed">Mastering complex data structures, API integrations, and state management at scale.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary font-black text-xl">03</div>
+                    <h4 class="text-xl font-bold text-on-surface">Real-world Capstone</h4>
+                    <p class="text-on-surface-variant/70 text-sm leading-relaxed">Building a production-ready application from scratch and deploying it to the cloud.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

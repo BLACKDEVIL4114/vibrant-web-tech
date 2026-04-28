@@ -1,0 +1,1019 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse-slow {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.1); }
+    }
+    .animate-pulse-slow {
+        animation: pulse-slow 8s ease-in-out infinite;
+    }
+    .animate-float {
+        animation: float 4s ease-in-out infinite;
+    }
+    
+    .shine-wrapper {
+        position: relative;
+        overflow: hidden;
+    }
+    /* Fixed selector: shine-wrapper is on the card itself */
+    .shine-wrapper::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -100%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.4) 50%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        transform: rotate(45deg);
+        transition: all 0.7s ease;
+        pointer-events: none;
+        opacity: 0;
+        z-index: 15;
+    }
+    .shine-wrapper:hover::after,
+    .pill-click::after {
+        left: 100%;
+        opacity: 1;
+    }
+
+    .icon-pulse {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .group:hover .icon-pulse {
+        transform: rotate(360deg) scale(1.1);
+    }
+    
+    /* Click Animation */
+    .pill-click {
+        animation: clickPulse 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+        z-index: 50 !important;
+    }
+    @keyframes clickPulse {
+        0% { transform: scale(1.05); }
+        50% { transform: scale(1.2); box-shadow: 0 0 60px rgba(234, 88, 12, 0.6); }
+        100% { transform: scale(1.1); }
+    }
+
+    /* Corner Ornaments */
+    .ornament-border {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+    }
+
+    .certificate-corner {
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+    .corner-tl { top: -5px; left: -5px; transform: rotate(0deg); }
+    .corner-tr { top: -5px; right: -5px; transform: rotate(90deg); }
+    .corner-bl { bottom: -5px; left: -5px; transform: rotate(-90deg); }
+    .corner-br { bottom: -5px; right: -5px; transform: rotate(180deg); }
+    
+    .cert-seal {
+        position: absolute;
+        bottom: 10%;
+        left: 10%;
+        width: 100px;
+        height: 100px;
+    }
+
+    /* Preloader Styles */
+    #preloader {
+        clip-path: circle(150% at 50% 50%);
+        transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #preloader.loaded {
+        clip-path: circle(0% at 50% 50%);
+    }
+    @keyframes preloaderImageEntry {
+        0% { transform: scale(0.9); opacity: 0; filter: blur(10px); }
+        100% { transform: scale(1); opacity: 1; filter: blur(0); }
+    }
+    .preloader-img-animate {
+        animation: preloaderImageEntry 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes preloaderTextEntry {
+        0% { transform: translateY(20px); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+    .preloader-text-animate {
+        animation: preloaderTextEntry 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 0.3s;
+    }
+</style>
+{% endblock %}
+
+{% block body_class %}overflow-hidden{% endblock %}
+
+{% block preloader %}
+<!-- Image Preloader -->
+<div id="preloader" class="fixed inset-0 z-[9999] bg-surface flex items-center justify-center p-8">
+    <div class="max-w-4xl w-full relative flex flex-col items-center">
+        <img src="{% static 'images/img13.jpg' %}" id="preloader-image" alt="Vibrant Technology" 
+             class="w-full h-auto rounded-[2rem] shadow-2xl border border-white/40 opacity-0 preloader-img-animate">
+        <div class="mt-8 text-center opacity-0 preloader-text-animate">
+            <h2 class="text-4xl md:text-6xl font-headline font-black text-on-surface tracking-tighter">Vibrant Technology</h2>
+            <div class="h-1.5 w-24 bg-primary mx-auto mt-4 rounded-full"></div>
+        </div>
+        <div class="mt-12 flex flex-col items-center">
+            <div class="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<script>
+    function triggerPillAnimation(el, url) {
+        console.log("Pill clicked:", url);
+        // Remove floating animation to let click animation take over
+        el.classList.remove('animate-float');
+        // Add click animation class
+        el.classList.add('pill-click');
+        
+        // Add a temporary glow effect to the icon
+        const icon = el.querySelector('.icon-pulse');
+        if (icon) {
+            icon.style.backgroundColor = '#ea580c';
+            icon.style.borderColor = '#ea580c';
+            const span = icon.querySelector('span');
+            if (span) span.style.color = 'white';
+        }
+
+        // Navigate after animation
+        setTimeout(() => {
+            window.location.href = url;
+        }, 500);
+    }
+</script>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-[85vh] flex items-center overflow-hidden px-8">
+        <div class="absolute inset-0 z-0">
+            <img alt="Modern Learning" class="w-full h-full object-cover" src="{% static "images/main-baner.png" %}"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/90 to-surface/20"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 animate-fade-in-up">
+                <div class="inline-flex items-center space-x-2 bg-primary/10 backdrop-blur-md px-4 py-2 rounded-full border border-primary/20">
+                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    <span class="text-primary font-bold text-xs tracking-widest uppercase">Top IT Training Institute in Ahmedabad</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tighter text-on-surface leading-[1.1]">
+                    Master the <span class="text-primary">Digital</span> Skills for Tomorrow.
+                </h1>
+                <p class="text-lg text-on-surface-variant max-w-lg font-body leading-relaxed">
+                    Vibrant Technology is your gateway to mastering the latest IT skills and technologies. From beginners to professionals, we help you achieve your career goals.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="{% url 'courses' %}" class="bg-primary text-on-primary px-8 py-4 rounded-xl font-bold flex items-center space-x-2 hover:scale-[1.05] transition-all duration-300 shadow-xl shadow-primary/20 glow-hover">
+                        <span>Explore Courses</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <div class="flex items-center space-x-4 ml-2">
+                        <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center border border-white/50 shadow-xl overflow-hidden p-2">
+                            <img class="w-full h-full object-contain" src="{% static "images/google-22.png" %}" alt="Google">
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <div class="flex text-yellow-500 mb-0.5">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            </div>
+                            <p class="text-lg font-black text-on-surface tracking-tight leading-none">4.9/5 Rating on Google</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative hidden lg:block animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="bg-white/80 border border-white/50 rounded-[3rem] p-8 shadow-2xl relative z-10 backdrop-blur-3xl">
+                    <div class="aspect-video rounded-2xl overflow-hidden mb-6 shadow-2xl">
+                        <img alt="Vibrant Tech Training" class="w-full h-full object-cover" src="{% static "images/img13.jpg" %}"/>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-2xl font-headline font-bold">100% Placement Support</h3>
+                            <span class="text-primary font-bold">Industry Vetted</span>
+                        </div>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Join 50,000+ students trained in high-demand technologies including React, Python, and Software Testing.</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Active Batches</span>
+                            </div>
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-slate-200 border-2 border-white"></div>
+                                <div class="w-8 h-8 rounded-full bg-slate-300 border-2 border-white"></div>
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-[10px] font-bold text-primary border-2 border-white">45+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curated Learning Paths -->
+    <section class="py-24 px-8 bg-surface overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/[0.03] rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/[0.03] rounded-full blur-[100px] translate-y-1/2 -translate-x-1/3"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 reveal-on-scroll">
+                <div>
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-primary/[0.08] border border-primary/20 mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary/60 mr-2 shadow-[0_0_8px_rgba(152,72,0,0.3)]"></span>
+                        <span class="text-[11px] font-bold tracking-widest text-primary/80 uppercase">VIBRANT TECHNOLOGY</span>
+                    </div>
+                    <h2 class="text-6xl font-headline font-black tracking-tight text-on-surface mb-4">
+                        Curated <span class="text-primary">Learning</span> Paths
+                    </h2>
+                    <p class="text-on-surface-variant text-xl max-w-xl font-body leading-relaxed">Architectural frameworks designed for the next generation of digital scholars.</p>
+                </div>
+                <a href="{% url 'courses' %}" class="mt-8 md:mt-0 flex items-center space-x-3 px-8 py-4 bg-surface rounded-full border border-primary/20 text-primary font-bold hover:bg-primary hover:text-white transition-all group shadow-sm hover:shadow-[0_10px_25px_rgba(152,72,0,0.15)]">
+                    <span class="text-lg">Browse all categories</span>
+                    <span class="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">arrow_forward</span>
+                </a>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-10">
+                <!-- Card 1: Full Stack Development -->
+                <div onclick="triggerPillAnimation(this, '{% url 'course_detail' id=22 %}')" class="group relative flex items-center p-3 pr-16 bg-primary/[0.06] backdrop-blur-xl rounded-full border border-primary/20 shadow-[0_8px_30px_-15px_rgba(152,72,0,0.12)] reveal-on-scroll transition-all duration-700 hover:scale-[1.05] hover:shadow-[0_20px_40px_-20px_rgba(152,72,0,0.2)] hover:border-primary/40 w-full md:w-[calc(33.33%-1.5rem)] min-w-[360px] overflow-hidden cursor-pointer animate-float shine-wrapper" style="animation-delay: 0s">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/[0.1] via-primary/[0.02] to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1581472723648-909f4851d4ae?auto=format&fit=crop&q=80&w=800" alt="Full Stack" class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                    <div class="relative z-20 w-20 h-20 bg-surface border border-primary/10 rounded-full flex items-center justify-center mr-6 shadow-sm group-hover:bg-primary group-hover:border-primary transition-all duration-500 icon-pulse">
+                        <span class="material-symbols-outlined text-primary text-3xl group-hover:text-white transition-colors">terminal</span>
+                    </div>
+                    <div class="relative z-20">
+                        <h4 class="text-2xl font-headline font-extrabold text-on-surface tracking-tight -mb-1">Full Stack Dev</h4>
+                        <p class="text-[11px] text-primary/60 font-black uppercase tracking-[0.25em]">Web Architects</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Design & UI/UX -->
+                <div onclick="triggerPillAnimation(this, '{% url 'course_detail' id=23 %}')" class="group relative flex items-center p-3 pr-16 bg-primary/[0.06] backdrop-blur-xl rounded-full border border-primary/20 shadow-[0_8px_30px_-15px_rgba(152,72,0,0.12)] reveal-on-scroll transition-all duration-700 hover:scale-[1.05] hover:shadow-[0_20px_40px_-20px_rgba(152,72,0,0.2)] hover:border-primary/40 w-full md:w-[calc(33.33%-1.5rem)] min-w-[360px] overflow-hidden cursor-pointer animate-float shine-wrapper" style="animation-delay: 0.2s">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/[0.1] via-primary/[0.02] to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1634942537034-22242562d1c9?auto=format&fit=crop&q=80&w=800" alt="UIUX Design" class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                    <div class="relative z-20 w-20 h-20 bg-surface border border-primary/10 rounded-full flex items-center justify-center mr-6 shadow-sm group-hover:bg-primary group-hover:border-primary transition-all duration-500 icon-pulse">
+                        <span class="material-symbols-outlined text-primary text-3xl group-hover:text-white transition-colors">palette</span>
+                    </div>
+                    <div class="relative z-20">
+                        <h4 class="text-2xl font-headline font-extrabold text-on-surface tracking-tight -mb-1">Design & UI/UX</h4>
+                        <p class="text-[11px] text-primary/60 font-black uppercase tracking-[0.25em]">Visual Architects</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Mobile App Dev -->
+                <div onclick="triggerPillAnimation(this, '{% url 'course_detail' id=25 %}')" class="group relative flex items-center p-3 pr-16 bg-primary/[0.06] backdrop-blur-xl rounded-full border border-primary/20 shadow-[0_8px_30px_-15px_rgba(152,72,0,0.12)] reveal-on-scroll transition-all duration-700 hover:scale-[1.05] hover:shadow-[0_20px_40px_-20px_rgba(152,72,0,0.2)] hover:border-primary/40 w-full md:w-[calc(33.33%-1.5rem)] min-w-[360px] overflow-hidden cursor-pointer animate-float shine-wrapper" style="animation-delay: 0.4s">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/[0.1] via-primary/[0.02] to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=800" alt="Mobile App" class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                    <div class="relative z-20 w-20 h-20 bg-surface border border-primary/10 rounded-full flex items-center justify-center mr-6 shadow-sm group-hover:bg-primary group-hover:border-primary transition-all duration-500 icon-pulse">
+                        <span class="material-symbols-outlined text-primary text-3xl group-hover:text-white transition-colors">smartphone</span>
+                    </div>
+                    <div class="relative z-20">
+                        <h4 class="text-2xl font-headline font-extrabold text-on-surface tracking-tight -mb-1">Mobile App Dev</h4>
+                        <p class="text-[11px] text-primary/60 font-black uppercase tracking-[0.25em]">iOS & Android</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Data Science & AI -->
+                <div onclick="triggerPillAnimation(this, '{% url 'course_detail' id=27 %}')" class="group relative flex items-center p-3 pr-16 bg-primary/[0.06] backdrop-blur-xl rounded-full border border-primary/20 shadow-[0_8px_30px_-15px_rgba(152,72,0,0.12)] reveal-on-scroll transition-all duration-700 hover:scale-[1.05] hover:shadow-[0_20px_40px_-20px_rgba(152,72,0,0.2)] hover:border-primary/40 w-full md:w-[calc(40%-1.5rem)] min-w-[360px] overflow-hidden cursor-pointer animate-float shine-wrapper" style="animation-delay: 0.6s">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/[0.1] via-primary/[0.02] to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800" alt="Data Science AI" class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                    <div class="relative z-20 w-20 h-20 bg-surface border border-primary/10 rounded-full flex items-center justify-center mr-6 shadow-sm group-hover:bg-primary group-hover:border-primary transition-all duration-500 icon-pulse">
+                        <span class="material-symbols-outlined text-primary text-3xl group-hover:text-white transition-colors">database</span>
+                    </div>
+                    <div class="relative z-20">
+                        <h4 class="text-2xl font-headline font-extrabold text-on-surface tracking-tight -mb-1">Data Science & AI</h4>
+                        <p class="text-[11px] text-primary/60 font-black uppercase tracking-[0.25em]">Machine Learning</p>
+                    </div>
+                </div>
+
+                <!-- Card 5: Software Testing -->
+                <div onclick="triggerPillAnimation(this, '{% url 'course_detail' id=29 %}')" class="group relative flex items-center p-3 pr-16 bg-primary/[0.06] backdrop-blur-xl rounded-full border border-primary/20 shadow-[0_8px_30px_-15px_rgba(152,72,0,0.12)] reveal-on-scroll transition-all duration-700 hover:scale-[1.05] hover:shadow-[0_20px_40px_-20px_rgba(152,72,0,0.2)] hover:border-primary/40 w-full md:w-[calc(40%-1.5rem)] min-w-[360px] overflow-hidden cursor-pointer animate-float shine-wrapper" style="animation-delay: 0.8s">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/[0.1] via-primary/[0.02] to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?auto=format&fit=crop&q=80&w=800" alt="Software Testing" class="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                    <div class="relative z-20 w-20 h-20 bg-surface border border-primary/10 rounded-full flex items-center justify-center mr-6 shadow-sm group-hover:bg-primary group-hover:border-primary transition-all duration-500 icon-pulse">
+                        <span class="material-symbols-outlined text-primary text-3xl group-hover:text-white transition-colors">bug_report</span>
+                    </div>
+                    <div class="relative z-20">
+                        <h4 class="text-2xl font-headline font-extrabold text-on-surface tracking-tight -mb-1">Software Testing</h4>
+                        <p class="text-[11px] text-primary/60 font-black uppercase tracking-[0.25em]">Quality Assurance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Widest Range selection -->
+    <section class="py-24 px-8 bg-surface relative overflow-hidden" id="courses">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-6 font-headline font-black">
+                    <span class="text-[11px] font-bold tracking-widest text-primary uppercase">Choose your desired courses</span>
+                </div>
+                <h2 class="text-6xl font-headline font-black tracking-tight text-on-surface mb-6">
+                    Widest <span class="text-primary">Range</span> selection of courses
+                </h2>
+                <div class="w-32 h-1.5 bg-primary/20 mx-auto rounded-full overflow-hidden">
+                    <div class="w-1/2 h-full bg-primary"></div>
+                </div>
+            </div>
+
+            <!-- Modern Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-16 reveal-on-scroll">
+                <button onclick="filterCourses('all', this)" class="category-btn active px-8 py-3 rounded-xl font-bold text-sm transition-all duration-300 bg-primary shadow-[0_10px_20px_rgba(234,88,12,0.15)] text-white border border-primary/20">All Courses</button>
+                {% for cat in categories %}
+                <button onclick="filterCourses('{{ cat.name }}', this)" class="category-btn px-8 py-3 rounded-xl font-bold text-sm transition-all duration-300 text-on-surface/60 hover:text-primary hover:bg-surface hover:shadow-lg">{{ cat.name }}</button>
+                {% endfor %}
+            </div>
+
+            <!-- Course Grid -->
+            <div id="course-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 transition-all duration-500">
+                {% for product in trending_products|slice:":12" %}
+                <div class="course-card group relative bg-surface/40 backdrop-blur-xl border border-white/40 rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(234,88,12,0.25)] reveal-on-scroll" 
+                     data-category="{{ product.category.name }}">
+                    {% if forloop.counter <= 3 %}
+                    <div class="absolute top-4 left-4 z-20">
+                        <span class="bg-[#FF6B00] text-white text-[10px] font-black tracking-widest px-4 py-1.5 rounded-r-full shadow-lg">RECOMMENDED</span>
+                    </div>
+                    {% endif %}
+                    <div class="aspect-[1.3] overflow-hidden">
+                        {% if product.sub_image %}
+                        <img src="{% static 'images/'|add:product.sub_image %}" alt="{{ product.name }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[0.2] group-hover:grayscale-0">
+                        {% else %}
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" alt="{{ product.name }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[0.2] group-hover:grayscale-0">
+                        {% endif %}
+                    </div>
+                    <div class="p-8 text-center flex flex-col items-center">
+                        <h3 class="text-2xl font-headline font-bold text-on-surface mb-8 group-hover:text-primary transition-colors">{{ product.name }}</h3>
+                        <div class="w-full mt-auto">
+                            <a href="{% url 'course_detail' product.id %}" class="inline-flex items-center justify-center w-full py-4 bg-primary text-white font-bold rounded-2xl shadow-[0_10px_20px_rgba(234,88,12,0.3)] hover:shadow-[0_15px_30px_rgba(234,88,12,0.4)] hover:-translate-y-1 transition-all active:scale-95 space-x-2">
+                                <span>Know More</span>
+                                <span class="material-symbols-outlined text-sm">east</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <script>
+    function filterCourses(category, btn) {
+        // Update Button Styles
+        document.querySelectorAll('.category-btn').forEach(el => {
+            el.classList.remove('bg-primary', 'text-white', 'shadow-[0_10px_20px_rgba(234,88,12,0.15)]', 'active');
+            el.classList.add('text-on-surface/60');
+        });
+        
+        btn.classList.add('bg-primary', 'text-white', 'shadow-[0_10px_20px_rgba(234,88,12,0.15)]', 'active');
+        btn.classList.remove('text-on-surface/60');
+
+        const cards = document.querySelectorAll('.course-card');
+        const grid = document.getElementById('course-grid');
+        
+        // Add fade-out effect to grid
+        grid.style.opacity = '0';
+        grid.style.transform = 'translateY(10px)';
+        
+        setTimeout(() => {
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Re-trigger scroll reveal or just fade in
+            grid.style.opacity = '1';
+            grid.style.transform = 'translateY(0)';
+        }, 300);
+    }
+    </script>
+            
+            <div class="mt-20 text-center reveal-on-scroll">
+                <a href="{% url 'courses' %}" class="inline-flex items-center space-x-3 px-12 py-5 bg-surface rounded-full border border-primary/20 text-primary font-black hover:bg-primary hover:text-white transition-all shadow-xl hover:shadow-[0_20px_40px_rgba(234,88,12,0.2)] group">
+                    <span>EXPLORE ALL 50+ COURSES</span>
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-2">arrow_forward_ios</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="py-24 px-8 bg-[#FFF9F5] text-on-surface overflow-hidden relative reveal-on-scroll">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 max-w-3xl mx-auto">
+                <h2 class="text-5xl lg:text-6xl font-headline font-black tracking-tight leading-tight text-[#4A2B1D] mb-6">Why Choose Vibrant Technology for IT Training?</h2>
+                <p class="text-[#8B5E3C] font-body leading-relaxed text-lg">Empowering the next generation of IT professionals in Ahmedabad with industry-led training and placement.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Bento Grid -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-6">
+                    <div class="space-y-6 flex flex-col">
+                        <div class="relative group h-72 rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-white flex-shrink-0">
+                            <img src="{% static 'images/img14.jpg' %}" alt="Lab Training" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="bg-[#F26522] p-10 rounded-[2.5rem] text-center shadow-lg border border-white/20 flex flex-col justify-center h-48 flex-shrink-0">
+                            <span class="block text-5xl font-headline font-black text-white mb-2">98%</span>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/90">Placement Rate</span>
+                        </div>
+                        <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-[#FDEEE4] flex-1 flex flex-col justify-center">
+                            <div class="w-12 h-12 bg-[#FDEEE4] rounded-2xl flex items-center justify-center mb-6">
+                                <span class="material-symbols-outlined text-[#F26522] text-2xl">handshake</span>
+                            </div>
+                            <h4 class="text-lg font-headline font-bold text-[#4A2B1D] mb-3">Placement Assistance</h4>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed">We provide placement assistance to ensure our students get the right job opportunities easily.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6 flex flex-col">
+                        <div class="bg-[#1A5F3A] p-10 rounded-[2.5rem] text-center shadow-lg border border-white/20 flex flex-col justify-center h-48 flex-shrink-0">
+                            <span class="block text-5xl font-headline font-black text-white mb-2">500+</span>
+                            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/90">Hiring Partners</span>
+                        </div>
+                        <div class="relative group h-72 rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-white flex-shrink-0">
+                            <img src="{% static 'images/img7.jpg' %}" alt="Success Team" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-[#FDEEE4] flex-1 flex flex-col justify-center">
+                            <div class="w-12 h-12 bg-[#FDEEE4] rounded-2xl flex items-center justify-center mb-6">
+                                <span class="material-symbols-outlined text-[#F26522] text-2xl">devices</span>
+                            </div>
+                            <h4 class="text-lg font-headline font-bold text-[#4A2B1D] mb-3">Course Flexibility</h4>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed">Our courses are available online and offline, flexible enough for any schedule and device.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Info Cards -->
+                <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-[#FDEEE4] hover:shadow-xl transition-all duration-500">
+                        <div class="w-12 h-12 bg-[#FDEEE4] rounded-2xl flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-[#F26522]">trending_up</span>
+                        </div>
+                        <h4 class="text-xl font-headline font-bold text-[#4A2B1D] mb-4">Long-term experience</h4>
+                        <p class="text-[#8B5E3C] leading-relaxed">Since, we have years of industry experience in the IT field, we know what are the best things to learn for students to get a job.</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-[#FDEEE4] hover:shadow-xl transition-all duration-500">
+                        <div class="w-12 h-12 bg-[#FDEEE4] rounded-2xl flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-[#F26522]">school</span>
+                        </div>
+                        <h4 class="text-xl font-headline font-bold text-[#4A2B1D] mb-4">Industry-specific courses</h4>
+                        <p class="text-[#8B5E3C] leading-relaxed">We create industry-specific courses so that students get real life experience during the training period.</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-[#FDEEE4] hover:shadow-xl transition-all duration-500">
+                        <div class="w-12 h-12 bg-[#FDEEE4] rounded-2xl flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-[#F26522]">payments</span>
+                        </div>
+                        <h4 class="text-xl font-headline font-bold text-[#4A2B1D] mb-4">Budget-friendly Fee</h4>
+                        <p class="text-[#8B5E3C] leading-relaxed">All the IT courses are available at very affordable rates so that they suit everyone's budget.</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-[#FDEEE4] hover:shadow-xl transition-all duration-500">
+                        <div class="w-12 h-12 bg-[#FDEEE4] rounded-2xl flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-[#F26522]">badge</span>
+                        </div>
+                        <h4 class="text-xl font-headline font-bold text-[#4A2B1D] mb-4">Experienced Mentors</h4>
+                        <p class="text-[#8B5E3C] leading-relaxed">We have industry expert mentors who care for each and every student equally and teach them with patience.</p>
+                    </div>
+                    <div class="md:col-span-2 bg-white p-10 rounded-[2.5rem] shadow-sm border border-[#FDEEE4] hover:shadow-xl transition-all duration-500 flex items-center space-x-8">
+                        <div class="w-14 h-14 bg-[#FDEEE4] rounded-2xl flex-shrink-0 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[#F26522] text-3xl">key</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-headline font-bold text-[#4A2B1D] mb-1">Lifetime Course Access</h4>
+                            <p class="text-[#8B5E3C] leading-relaxed">Enroll in our courses for once and get lifelong access from any digital device.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="py-24 bg-[#fdf6ee] overflow-hidden relative">
+        <style>
+            @keyframes scroll-infinite {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(calc(-340px * 8)); }
+            }
+            .review-carousel-track {
+                display: flex;
+                gap: 20px;
+                width: max-content;
+                animation: scroll-infinite 40s linear infinite;
+            }
+            .review-card {
+                width: 320px;
+                flex-shrink: 0;
+            }
+            .fill-1 { font-variation-settings: 'FILL' 1; }
+        </style>
+        
+        <div class="max-w-7xl mx-auto px-8 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-headline font-black text-[#4A2B1D] mb-4">Student Reviews</h2>
+                <div class="flex justify-center space-x-2">
+                    <div class="w-12 h-1.5 bg-orange-500 rounded-full"></div>
+                    <div class="w-12 h-1.5 bg-orange-500 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Google Rating Card -->
+            <div class="flex justify-center mb-16">
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-[#FDEEE4] flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <div class="flex items-center gap-6">
+                        <div class="w-14 h-14 flex items-center justify-center bg-[#fdf6ee] rounded-2xl shadow-inner">
+                            <svg viewBox="0 0 24 24" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-3xl font-black text-[#4A2B1D]">4.9 / 5.0</div>
+                            <div class="flex text-yellow-500 mt-1">
+                                <span class="material-symbols-outlined text-sm fill-1">star</span>
+                                <span class="material-symbols-outlined text-sm fill-1">star</span>
+                                <span class="material-symbols-outlined text-sm fill-1">star</span>
+                                <span class="material-symbols-outlined text-sm fill-1">star</span>
+                                <span class="material-symbols-outlined text-sm fill-1">star</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block w-px h-16 bg-[#FDEEE4]"></div>
+                    <div class="text-center md:text-right">
+                        <a href="https://www.google.com/search?q=vibrant+technology+ahmedabad+reviews" target="_blank" class="text-blue-700 font-black hover:underline flex items-center justify-center md:justify-end gap-2 text-lg">
+                            View On Google <span class="material-symbols-outlined text-sm">open_in_new</span>
+                        </a>
+                        <div class="text-base text-[#8B5E3C] mt-1 font-bold">819 reviews</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infinite Scroll Carousel -->
+            <div class="relative w-full">
+                <div class="review-carousel-track">
+                    <!-- Original 8 Cards -->
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">RU</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Rahul Upadhyay</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"I went to learn graphic designing. The staff is very supportive and kind. The faculty has excellent knowledge."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold">PS</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Priya Sharma</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Best IT training institute. Practical approach to coding and very friendly environment. Highly recommended!"</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold">AP</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Aman Patel</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"The placement support is amazing. They helped me land my first job in software testing. Thank you Vibrant!"</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold">SG</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Sneha Gupta</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Flexible timings and expert mentors. I could manage my studies and the course perfectly. Great experience."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center text-white font-bold">RM</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Rohan Mehta</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"The curriculum is very updated with industry standards. Learnt Python and Django in depth. Best teachers."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold">AD</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Anjali Desai</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Environment is very professional. Lab facilities are great for practice anytime. Loved the web design course."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold">HV</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Hardik Vaghela</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Joined for Full Stack and got very clear concepts. The mock interviews were a game changer for my confidence."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-pink-500 flex items-center justify-center text-white font-bold">MS</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Megha Shah</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Truly vibrant tech! They keep their word on everything. Placement is genuine and mentors are very skilled."</p>
+                        </div>
+                    </div>
+
+                    <!-- Cloned 8 Cards for Seamless Loop -->
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">RU</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Rahul Upadhyay</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"I went to learn graphic designing. The staff is very supportive and kind. The faculty has excellent knowledge."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center text-white font-bold">PS</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Priya Sharma</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Best IT training institute. Practical approach to coding and very friendly environment. Highly recommended!"</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold">AP</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Aman Patel</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"The placement support is amazing. They helped me land my first job in software testing. Thank you Vibrant!"</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold">SG</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Sneha Gupta</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Flexible timings and expert mentors. I could manage my studies and the course perfectly. Great experience."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center text-white font-bold">RM</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Rohan Mehta</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"The curriculum is very updated with industry standards. Learnt Python and Django in depth. Best teachers."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold">AD</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Anjali Desai</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Environment is very professional. Lab facilities are great for practice anytime. Loved the web design course."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold">HV</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Hardik Vaghela</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Joined for Full Stack and got very clear concepts. The mock interviews were a game changer for my confidence."</p>
+                        </div>
+                    </div>
+                    <div class="review-card bg-white p-8 rounded-[2rem] shadow-sm border border-[#FDEEE4] h-64 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-pink-500 flex items-center justify-center text-white font-bold">MS</div>
+                                <div>
+                                    <h4 class="font-bold text-[#4A2B1D]">Megha Shah</h4>
+                                    <div class="flex text-yellow-500 text-[10px]">
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                        <span class="material-symbols-outlined text-[12px] fill-1">star</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-[#8B5E3C] leading-relaxed italic">"Truly vibrant tech! They keep their word on everything. Placement is genuine and mentors are very skilled."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certification Section -->
+    <section class="py-32 px-8 bg-[#FDF8F0] overflow-hidden relative reveal-on-scroll">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+            <!-- Left Content -->
+            <div class="lg:w-[45%] space-y-10">
+                <div class="space-y-4">
+                    <h2 class="text-6xl font-headline font-bold tracking-tight text-[#3d2014] leading-[1.1]">
+                        Get Certified by <br>
+                        <span class="text-primary text-7xl font-black">Vibrant Technology</span>
+                    </h2>
+                </div>
+                <p class="text-xl text-[#5d4037] font-body leading-relaxed max-w-xl">
+                    Are you ready to take your IT career to the next level? At Vibrant Technology, we offer industry-recognized certification programs designed to equip you with practical skills, hands-on experience, and the confidence to thrive in today's tech-driven world.
+                </p>
+                <div class="flex items-center space-x-12 pt-6">
+                    <div class="flex flex-col">
+                        <span class="text-5xl font-black text-primary">50k+</span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#8d6e63] mt-2">Certified Students</span>
+                    </div>
+                    <div class="w-px h-16 bg-[#d7ccc8]"></div>
+                    <div class="flex flex-col">
+                        <span class="text-5xl font-black text-primary">100%</span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#8d6e63] mt-2">Verifiable</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Certificate -->
+            <div class="lg:w-[55%] flex justify-center items-center">
+                <img src="{% static 'images/certificate-1.png' %}" 
+                     alt="Vibrant Technology Certificate" 
+                     class="max-w-full h-auto shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaboration Section -->
+    <section class="py-24 px-8 bg-white overflow-hidden reveal-on-scroll">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-headline font-black text-on-surface mb-6">Collaboration with a Reputed College</h2>
+                <div class="w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="relative mt-16 overflow-hidden">
+                <!-- Scrolling Container -->
+                <div class="flex space-x-12 animate-scroll whitespace-nowrap">
+                    <!-- First Set of Logos -->
+                    <div class="flex space-x-12 items-center flex-shrink-0">
+                        <!-- College 1: AIT -->
+                        <div class="w-[350px] rounded-[2.5rem] overflow-hidden shadow-xl border border-on-surface/5 transition-transform duration-500 hover:-translate-y-2">
+                            <img src="{% static 'images/ait.webp' %}" alt="Ahmedabad Institute of Technology" class="w-full h-auto object-cover">
+                        </div>
+                        <!-- College 2: Surendranagar University -->
+                        <div class="w-[350px] rounded-[2.5rem] overflow-hidden shadow-xl border border-on-surface/5 transition-transform duration-500 hover:-translate-y-2">
+                            <img src="{% static 'images/coll-2.webp' %}" alt="Surendranagar University" class="w-full h-auto object-cover">
+                        </div>
+                        <!-- College 3: Indrashil University -->
+                        <div class="w-[350px] rounded-[2.5rem] overflow-hidden shadow-xl border border-on-surface/5 transition-transform duration-500 hover:-translate-y-2">
+                            <img src="{% static 'images/indrashil.webp' %}" alt="Indrashil University" class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                    
+                    <!-- Duplicate Set for Seamless Loop -->
+                    <div class="flex space-x-12 items-center flex-shrink-0">
+                        <div class="w-[350px] rounded-[2.5rem] overflow-hidden shadow-xl border border-on-surface/5 transition-transform duration-500 hover:-translate-y-2">
+                            <img src="{% static 'images/ait.webp' %}" alt="Ahmedabad Institute of Technology" class="w-full h-auto object-cover">
+                        </div>
+                        <div class="w-[350px] rounded-[2.5rem] overflow-hidden shadow-xl border border-on-surface/5 transition-transform duration-500 hover:-translate-y-2">
+                            <img src="{% static 'images/coll-2.webp' %}" alt="Surendranagar University" class="w-full h-auto object-cover">
+                        </div>
+                        <div class="w-[350px] rounded-[2.5rem] overflow-hidden shadow-xl border border-on-surface/5 transition-transform duration-500 hover:-translate-y-2">
+                            <img src="{% static 'images/indrashil.webp' %}" alt="Indrashil University" class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gradient Overlays for Fade Effect -->
+                <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white to-transparent z-10"></div>
+                <div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white to-transparent z-10"></div>
+            </div>
+
+            <style>
+                @keyframes scroll {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(calc(-50% - 1.5rem)); }
+                }
+                .animate-scroll {
+                    animation: scroll 30s linear infinite;
+                    width: max-content;
+                }
+                .animate-scroll:hover {
+                    animation-play-state: paused;
+                }
+            </style>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-primary rounded-[3rem] p-12 md:p-20 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-12 group">
+                <div class="relative z-10 max-w-xl text-center md:text-left text-white">
+                    <h2 class="text-4xl md:text-6xl font-headline font-extrabold tracking-tight mb-6">Start your career journey today.</h2>
+                    <p class="text-white/80 text-lg leading-relaxed">Join Ahmedabad's most trusted IT institute. Batch sizes are limited to ensure quality.</p>
+                </div>
+                <div class="relative z-10">
+                    <a href="{% url 'contact' %}" class="bg-white text-primary px-10 py-5 rounded-2xl font-bold text-xl hover:scale-[1.1] active:scale-95 transition-all shadow-2xl inline-block">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const trendingSwiper = new Swiper('.trendingSwiper', {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '#swiper-next', prevEl: '#swiper-prev' },
+        breakpoints: {
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 }
+        }
+    });
+
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            // Wait a moment for the image to be appreciated
+            setTimeout(() => {
+                preloader.classList.add('loaded');
+                document.body.classList.remove('overflow-hidden');
+                
+                // Final cleanup after animation
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 1200);
+            }, 1800);
+        }
+    });
+</script>
+{% endblock %}

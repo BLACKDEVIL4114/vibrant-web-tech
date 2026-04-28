@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us | Vibrant Technology - Leading IT Training Institute{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="pt-40 pb-24 relative overflow-hidden hero-gradient reveal-on-scroll">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 space-y-8 relative z-10">
+                    <div class="inline-flex items-center space-x-2 bg-primary/10 border border-primary/20 px-4 py-2 rounded-full">
+                        <span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                        <span class="text-primary text-xs font-bold uppercase tracking-widest leading-none">Who We Are</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold font-headline leading-tight text-on-surface">
+                        Empowering <span class="text-primary italic">Next-Gen</span> Tech Talent.
+                    </h1>
+                    <p class="text-lg text-on-surface-variant leading-relaxed max-w-xl">
+                        Vibrant Technology is a premier IT training institute dedicated to bridging the gap between education and industry. Since our inception, we've helped thousands of students launch successful careers in tech.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <div class="flex items-center gap-2 bg-white/50 backdrop-blur-sm border border-white/40 px-6 py-4 rounded-2xl">
+                            <span class="text-3xl font-bold text-primary italic">10+</span>
+                            <span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider leading-none">Years of<br>Excellence</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/50 backdrop-blur-sm border border-white/40 px-6 py-4 rounded-2xl">
+                            <span class="text-3xl font-bold text-primary italic">5000+</span>
+                            <span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider leading-none">Certified<br>Engineers</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="relative z-10 overflow-hidden rounded-5xl border-[12px] border-white/50 shadow-2xl">
+                        <img src="{% static "images/img13.jpg" %}" alt="Vibrant Tech Culture" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Decorative Elements -->
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-orange-200/20 rounded-full blur-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="py-24 bg-white/30 reveal-on-scroll">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="glass-panel p-12 rounded-4xl space-y-6 group hover:border-primary/30 border border-white/40 transition-all duration-500 bg-white/50">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-2xl group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold font-headline">Our Mission</h2>
+                    <p class="text-on-surface-variant leading-relaxed">
+                        To provide accessible, high-quality IT education that empowers individuals to master modern technologies and achieve their professional aspirations in the global digital landscape.
+                    </p>
+                </div>
+                <div class="glass-panel p-12 rounded-4xl space-y-6 group hover:border-primary/30 border border-white/40 transition-all duration-500 bg-white/50">
+                    <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-primary text-2xl group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold font-headline">Our Vision</h2>
+                    <p class="text-on-surface-variant leading-relaxed">
+                        To be the world's most trusted partner for career growth in technology, recognized for our commitment to excellence, innovation, and the success of our students.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 reveal-on-scroll">
+        <div class="container mx-auto px-6 text-center space-y-16 max-w-7xl">
+            <div class="max-w-3xl mx-auto space-y-4">
+                <h2 class="text-4xl md:text-5xl font-bold font-headline">Why Vibrant Technology?</h2>
+                <p class="text-on-surface-variant">We don't just teach code; we build careers through personalized attention and industry-driven curricula.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-10 space-y-6 bg-white/50 border border-white rounded-4xl transition-all duration-300 hover:shadow-xl group">
+                    <div class="w-20 h-20 bg-primary/10 rounded-3xl mx-auto flex items-center justify-center group-hover:rotate-6 transition-transform">
+                        <i class="fas fa-users-gear text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-headline uppercase tracking-wide">Personalized Batch</h3>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Micro-batches of 4-5 students ensure every individual gets direct attention and support from our expert faculty.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="p-10 space-y-6 bg-white/50 border border-white rounded-4xl transition-all duration-300 hover:shadow-xl group">
+                    <div class="w-20 h-20 bg-primary/10 rounded-3xl mx-auto flex items-center justify-center group-hover:rotate-6 transition-transform">
+                        <i class="fas fa-chalkboard-user text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-headline uppercase tracking-wide">Experienced Staff</h3>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Learn from professionals who bring real-world industry projects and insights into the classroom everyday.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="p-10 space-y-6 bg-white/50 border border-white rounded-4xl transition-all duration-300 hover:shadow-xl group">
+                    <div class="w-20 h-20 bg-primary/10 rounded-3xl mx-auto flex items-center justify-center group-hover:rotate-6 transition-transform">
+                        <i class="fas fa-indian-rupee-sign text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-headline uppercase tracking-wide">Lowest Fees</h3>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Premium IT education made affordable. We offer the most competitive pricing in Ahmedabad without compromising quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

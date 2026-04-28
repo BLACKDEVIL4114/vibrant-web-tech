@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Explore Our Courses | Vibrant Technology{% endblock %}
+
+{% block extra_head %}
+<style>
+    .vibrant-checkbox {
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+    }
+    .vibrant-checkbox:checked {
+        border-color: var(--primary);
+        background-color: var(--primary);
+    }
+    .vibrant-checkbox:checked::after {
+        content: "\f00c";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        color: white;
+        font-size: 10px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    .course-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hidden-filter {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+        display: none !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="pt-40 pb-24">
+    <div class="container mx-auto px-6 max-w-7xl">
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row justify-between items-end mb-16 gap-8 reveal-on-scroll">
+            <div class="max-w-2xl space-y-4">
+                <div class="inline-block bg-primary/10 text-primary text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest">Our Curriculum</div>
+                <h1 class="text-5xl md:text-6xl font-bold font-headline leading-tight">Pick Your <span class="text-primary italic">Learning Path.</span></h1>
+                <p class="text-on-surface-variant text-lg leading-relaxed">Choose from our industry-aligned courses designed to take you from a curious learner to a professional engineer.</p>
+            </div>
+            <div class="w-full lg:w-96 relative">
+                <input type="text" id="course-search" placeholder="Search for courses..." class="w-full bg-white border border-gray-200 rounded-2xl px-6 py-4 shadow-sm focus:ring-2 focus:ring-primary/20 focus:border-primary/30 transition-all">
+                <i class="fas fa-search absolute right-6 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-12">
+            <!-- Sidebar -->
+            <aside class="w-full lg:w-72 space-y-8 reveal-on-scroll">
+                <div class="glass-panel p-8 rounded-4xl sticky top-32 border border-white/40 shadow-xl bg-white/30 backdrop-blur-xl">
+                    <h3 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant mb-6 border-b border-gray-100 pb-3">Filters</h3>
+                    <div class="space-y-4" id="category-filters">
+                        {% for category in categories %}
+                        <label class="flex items-center space-x-3 cursor-pointer group">
+                            <input type="checkbox" value="{{ category.alias }}" class="category-filter vibrant-checkbox">
+                            <span class="text-sm font-semibold text-on-surface-variant group-hover:text-primary transition-colors">{{ category.name }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mt-12 pt-8 border-t border-gray-100">
+                        <div class="relative rounded-3xl overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Certified" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent p-6 flex flex-col justify-end">
+                                <h4 class="text-white font-bold text-lg mb-1">Get Certified</h4>
+                                <p class="text-white/80 text-xs mb-4">Validate your skills globally.</p>
+                                <a href="{% url 'placement' %}" class="bg-white text-primary text-center py-2 rounded-xl text-xs font-bold hover:bg-primary-light transition-colors shadow-lg">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Grid -->
+            <div class="flex-1">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="course-grid">
+                    {% for course in products %}
+                    <div class="course-card {{ course.category.alias }} reveal-on-scroll bg-white/50 backdrop-blur-md rounded-4xl overflow-hidden border border-white/40 shadow-lg hover:shadow-2xl group transition-all duration-500">
+                        <div class="relative h-64 overflow-hidden">
+                            {% if course.sub_image %}
+                            <img src="{% static 'images/'|add:course.sub_image %}" alt="{{ course.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            {% else %}
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" alt="{{ course.name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            {% endif %}
+                            <div class="absolute top-4 left-4 bg-on-surface/80 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest">{{ course.category.name }}</div>
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <div class="flex items-center space-x-1 text-primary text-xs">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span class="text-on-surface-variant/60 ml-2 font-semibold">5.0 Rating</span>
+                            </div>
+                            <h3 class="text-2xl font-bold font-headline group-hover:text-primary transition-colors">{{ course.name }}</h3>
+                            <p class="text-on-surface-variant text-sm leading-relaxed line-clamp-2">{{ course.description }}</p>
+                            <div class="pt-6 border-t border-on-surface-variant/10 flex items-center justify-between">
+                                <span class="bg-primary/10 text-primary text-[10px] font-black px-3 py-1 rounded-lg uppercase tracking-wider">Job Oriented</span>
+                                <a href="{% url 'course_detail' course.id %}" class="text-primary font-bold text-sm inline-flex items-center space-x-2 group/link">
+                                    <span>Learn More</span>
+                                    <i class="fas fa-arrow-right group-hover/link:translate-x-1 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- No Results State -->
+                <div id="no-results" class="hidden py-24 text-center space-y-4">
+                    <div class="text-5xl text-gray-200"><i class="fas fa-search"></i></div>
+                    <h3 class="text-xl font-bold font-headline">No courses found</h3>
+                    <p class="text-on-surface-variant">Try adjusting your filters or search terms.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const checkboxes = document.querySelectorAll('.category-filter');
+        const cards = document.querySelectorAll('.course-card');
+        const searchInput = document.getElementById('course-search');
+        const noResults = document.getElementById('no-results');
+
+        console.log('Filter system initialized. Cards found:', cards.length);
+
+        function updateView() {
+            const activeFilters = Array.from(checkboxes)
+                .filter(cb => cb.checked)
+                .map(cb => cb.value);
+            
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            console.log('Updating view. Filters:', activeFilters, 'Search:', searchTerm);
+
+            cards.forEach(card => {
+                const title = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
+                const desc = card.querySelector('p') ? card.querySelector('p').textContent.toLowerCase() : '';
+                
+                const matchesSearch = searchTerm === '' || title.includes(searchTerm) || desc.includes(searchTerm);
+                const matchesFilter = activeFilters.length === 0 || activeFilters.some(filter => card.classList.contains(filter));
+
+                if (matchesSearch && matchesFilter) {
+                    card.classList.remove('hidden-filter');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden-filter');
+                }
+            });
+
+            if (noResults) {
+                if (visibleCount === 0) noResults.classList.remove('hidden');
+                else noResults.classList.add('hidden');
+            }
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateView));
+        if (searchInput) searchInput.addEventListener('input', updateView);
+
+        // Initial check for URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const catAlias = urlParams.get('category');
+        if (catAlias) {
+            checkboxes.forEach(cb => {
+                if (cb.value === catAlias) cb.checked = true;
+            });
+            updateView();
+        }
+    });
+</script>
+{% endblock %}
